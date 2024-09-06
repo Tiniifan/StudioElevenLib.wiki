@@ -34,10 +34,6 @@ The hexadecimal data of these files is divided into two main parts:
 
 ### Header
 
-Here is the updated table with the requested structure:
-
----
-
 | Offset                        | Type   | Name                        | Description                                                        |
 |-------------------------------|--------|-----------------------------|--------------------------------------------------------------------|
 | `0x00`                        | Long   | Magic                       | Identifies the file type (XMTN, XIMA, XMTM)                       |
@@ -50,8 +46,6 @@ Here is the updated table with the requested structure:
 | `0x24`                        | Int    | Track 4 Node Count          | Number of nodes in the fourth track                                |
 | **[CRC32 Offset] + 4**         | String | Animation Name              | The game reads characters until a null byte (0x00) is encountered  |
 | **[Compressed Part Offset] - 4** | Int  | Frame Count                 | Number of frames in the animation                                  |
-
----
 
 ### Decompressed Block (V1)
 
