@@ -16,6 +16,40 @@ The library supports three versions of animation files, corresponding to differe
 
 Each version includes specific handling and formatting requirements to accommodate changes and improvements in the animation file formats over time.
 
+## Hexadecimal Format Analysis
+
+The hexadecimal data of these files is divided into two main parts:
+
+1. **Header Section**: 
+   - This section contains crucial information about the file, including:
+     - **Magic Code**: Identifies the file type (e.g., XMTN, XIMA, XMTM).
+     - **Offsets**: Specifies various offsets within the file.
+     - **Animation Name**: The name of the animation, read until a null terminator is encountered.
+     - **Frame Count**: The number of frames in the animation.
+
+2. **Compressed Section**:
+   - This part of the file is compressed to reduce its size.
+   - To decompress this block, you can use tools like Karamaru, or utilize the decompression functions provided directly by the library.
+   - The structure of the decompressed block varies depending on the version
+
+### Header
+
+| Address Range  | Description                                     |
+|----------------|-------------------------------------------------|
+| `0x00` to `0x04`  | **Magic**: Identifies the file type (XMTN, XIMA, XMTM) |
+| `0x04` to `0x08`  | **Null Sequence**: Padding or reserved space   |
+| `0x08` to `0x0C`  | **File Length**: Length of the file including the compressed part |
+| `0x0C` to `0x0F`  | **CRC32 Offset**: Offset to the CRC32 checksum of the animation name |
+| `0x10` to `0x14`  | **Compressed Part Offset**: Offset to the compressed section of the file |
+| `0x18` to `0x1C`  | **Track 1 Node Count**: Number of nodes in the first track |
+| `0x1C` to `0x20`  | **Track 2 Node Count**: Number of nodes in the second track |
+| `0x20` to `0x24`  | **Track 3 Node Count**: Number of nodes in the third track |
+| `0x24` to `0x28`  | **Track 4 Node Count**: Number of nodes in the fourth track |
+| **[CRC32 Offset] + 4** | **Animation Name**: The game reads characters until a null byte (0x00) is encountered |
+| **[Compressed Part Offset] - 4** | **Frame Count**: Number of frames in the animation |
+
+### Decompressed Block (V1)
+
 ## Usage
 
 To use `AnimationManager`, include it in your C# project and follow the methods provided to read from and write to the supported animation file formats. Ensure that you select the appropriate version based on the release date of the game to ensure compatibility and proper functionality.
