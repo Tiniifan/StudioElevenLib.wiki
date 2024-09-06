@@ -36,16 +36,18 @@ The hexadecimal data of these files is divided into two main parts:
 
 | Offset                        | Type   | Name                        | Description                                                        |
 |-------------------------------|--------|-----------------------------|--------------------------------------------------------------------|
-| `0x00`                        | Long   | Magic                       | Identifies the file type (XMTN, XIMA, XMTM)                       |
-| `0x08`                        | Int    | File Length                 | Length of the file including the compressed part                  |
-| `0x0C`                        | Int    | CRC32 Offset                | Offset to the CRC32 checksum of the animation name                 |
-| `0x10`                        | Int    | Compressed Part Offset      | Offset to the compressed section of the file                       |
-| `0x18`                        | Int    | Track 1 Node Count          | Number of nodes in the first track                                 |
-| `0x1C`                        | Int    | Track 2 Node Count          | Number of nodes in the second track                                |
-| `0x20`                        | Int    | Track 3 Node Count          | Number of nodes in the third track                                 |
-| `0x24`                        | Int    | Track 4 Node Count          | Number of nodes in the fourth track                                |
-| **[CRC32 Offset] + 4**         | String | Animation Name              | The game reads characters until a null byte (0x00) is encountered  |
-| **[Compressed Part Offset] - 4** | Int  | Frame Count                 | Number of frames in the animation                                  |
+| 0x00                        | Long   | Magic                       | Identifies the file type (XMTN, XIMA, XMTM)                       |
+| 0x08                        | Int    | File Length                 | Length of the file including the compressed part                  |
+| 0x0C                        | Int    | CRC32 Offset                | Offset to the CRC32 checksum of the animation name                 |
+| 0x10                        | Int    | Compressed Part Offset      | Offset to the compressed section of the file                       |
+| 0x18                        | Int    | Track 1 Node Count          | Number of nodes in the first track                                 |
+| 0x1C                        | Int    | Track 2 Node Count          | Number of nodes in the second track                                |
+| 0x20                        | Int    | Track 3 Node Count          | Number of nodes in the third track                                 |
+| 0x24                        | Int    | Track 4 Node Count          | Number of nodes in the fourth track                                |
+| [CRC32 Offset]              | UInt | CRC32 of Animation Name        | CRC32 checksum of the animation name  |
+| [CRC32 Offset] + 4         | String | Animation Name              | The game reads characters until a null byte (0x00) is encountered  |
+| [Compressed Part Offset] - 4 | Int  | Frame Count                 | Number of frames in the animation                                  |
+| [Compressed Part Offset] | Byte array  | Compressed Block         | From this offset until the end of the file is the compressed section|   
 
 ### Decompressed Block (V1)
 
