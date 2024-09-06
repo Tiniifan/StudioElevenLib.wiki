@@ -32,22 +32,36 @@ The hexadecimal data of these files is divided into two main parts:
    - To decompress this block, you can use tools like Karamaru, or utilize the decompression functions provided directly by the library.
    - The structure of the decompressed block varies depending on the version
 
-### Header
+### Header for XMTN, XIMA
 
 | Offset                        | Type   | Name                        | Description                                                        |
 |-------------------------------|--------|-----------------------------|--------------------------------------------------------------------|
-| `0x00`                        | long | Magic                       | Identifies the file type (XMTN, XIMA, XMTM)                       |
-| `0x08`                        | int    | File Length                 | Length of the file including the compressed part                  |
+| `0x00`                        | long   | Magic                       | Identifies the file type (XMTN, XIMA)                              |
+| `0x08`                        | int    | File Length                 | Length of the file including the compressed part                   |
 | `0x0C`                        | int    | CRC32 Offset                | Offset to the CRC32 checksum of the animation name                 |
 | `0x10`                        | int    | Compressed Part Offset      | Offset to the compressed section of the file                       |
 | `0x18`                        | int    | Track 1 Node Count          | Number of nodes in the first track                                 |
 | `0x1C`                        | int    | Track 2 Node Count          | Number of nodes in the second track                                |
 | `0x20`                        | int    | Track 3 Node Count          | Number of nodes in the third track                                 |
 | `0x24`                        | int    | Track 4 Node Count          | Number of nodes in the fourth track                                |
-| [CRC32 Offset]              | uint | CRC32 of Animation Name        | CRC32 checksum of the animation name  |
-| [CRC32 Offset] + 4         | string | Animation Name              | The game reads characters until a null byte (0x00) is encountered  |
-| [Compressed Part Offset] - 4 | int  | Frame Count                 | Number of frames in the animation                                  |
-| [Compressed Part Offset] | byte array  | Compressed Block         | From this offset until the end of the file is the compressed section|   
+| [CRC32 Offset]                | uint   | CRC32 of Animation Name     | CRC32 checksum of the animation name                               |
+| [CRC32 Offset] + 4            | string | Animation Name              | The game reads characters until a null byte (0x00) is encountered  |
+| [Compressed Part Offset] - 4  | int    | Frame Count                 | Number of frames in the animation                                  |
+| [Compressed Part Offset] | byte array  | Compressed Block            | From this offset until the end of the file is the compressed section|
+
+### Header for XMTM
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | long | The magic "XIMA" to identify the file |
+| `0x10` | uInt | Length of the file |
+| `0x14` | uInt | Offset (**N**) to the animation name |
+| `0x18` | uInt | Offset (**C**) to the compressed section of the file |
+| `0x1C` | uInt | Track1 node count |
+| `0x20` | uInt | Track2 node count |
+| `0x50` | uInt | Frame count |
+| `0x00`+**N** | uInt | The crc32 of the animation name |
+| `0x00`+**N**+4 | string | The animation name |
+| `0x00`+**C** | | End of header/Decompression Start |
 
 ### Decompressed Block (V1)
 
@@ -140,6 +154,62 @@ This structure results in the same data being repeated multiple times for each f
 
 6. **Repeat for All Frames:**
    - The entire process is repeated for all frames in the **differentFrames** array, decoding the data for each frame until the entire animation sequence has been processed.
+
+### Decompressed block (V2)
+#### Header
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | uInt | Offset to Object Index |
+| `0x04` | uInt | Offset to Track Info |
+| `0x08` | uInt | Offset to the Offset Table |
+
+#### Object index
+This section determines which objects are animated in this file.
+The Type of each objects is determined by the file identifier (Magic).
+| Magic | Type |
+|-------|------|
+| XMTN | Bone |
+| XIMA | Mesh UV |
+| XMTM | Texture |
+
+Each values is a uInt that correspond to a crc32 name of an animated object. Each name are stored in a RES.bin file.
+```python
+if trackXcount != 0: # X correspond to one of the 4 (or 2 if XMTM) tracks.
+    for i in range(trackXcount):
+        Object_Crc32: uInt # read uInt
+# Repeat for each track
+```
+
+#### Track info
+##### Track header
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | uShort | Offset to Track 1 |
+| `0x02` | uShort | Offset to Track 2 |
+| `0x04` | uShort | Offset to Track 3 (if not XMTM) |
+| `0x06` | uShort | Offset to Track 4 (if not XMTM) |
+
+##### Track 1/2/3/4
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | Byte | [Node type](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#node-types) |
+| `0x01` | Byte | Data Type, 1 = HalfFloat, 2 = Float, 3 = Short |
+| `0x03` | Byte | Data Count |
+| `0x04` | uShort | Start Frame |
+| `0x06` | uShort | End Frame |
+
+#### Offset table
+Each one of the entries in this section points to an animation data for one Object.
+The size of each entries is 0x10.
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | uInt | Offset to Flags |
+| `0x04` | uInt | Offset to Keyframes |
+| `0x08` | uInt | Offset to Transformations |
+| `0x1C` | uInt | 0 (allignement) |
+
+#### Animation data
+##### Flags
 
 ## Usage
 
