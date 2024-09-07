@@ -13,7 +13,7 @@ Names are Crc32 hashed.
 ### Bone coordinates
 The first 3 floats determines the location xyz of the bone.
 
-The next 9 floats (**f**) correspond to a rotation matrix (**rm**):
+The next 9 floats (**f**) correspond to a 3x3 rotation matrix (**rm**):
 ```python
 rm = [
     f[0], f[1], f[2],
