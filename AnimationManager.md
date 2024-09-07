@@ -10,8 +10,8 @@
 
 The library supports three versions of animation files, corresponding to different periods of game releases:
 
-- **V1**: For all games released before 2011
-- **V2**: For games released between 2012 and 2016
+- [**V1**](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#uncompressed-block-v1): For all games released before 2011
+- [**V2**](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#uncompressed-block-v2): For games released between 2012 and 2016
 - **V3**: For games released after 2016
 
 Each version includes specific handling and formatting requirements to accommodate changes and improvements in the animation file formats over time.
@@ -30,7 +30,7 @@ The hexadecimal data of these files is divided into two main parts:
 2. **Compressed Section**:
    - This part of the file is compressed to reduce its size.
    - To decompress this block, you can use tools like Karamaru, or utilize the decompression functions provided directly by the library.
-   - The structure of the decompressed block varies depending on the version
+   - The structure of the uncompressed block varies depending on the version
 
 ### Header for XMTN, XIMA
 
@@ -63,7 +63,7 @@ The hexadecimal data of these files is divided into two main parts:
 | `0x00`+**N**+4 | string | The animation name |
 | `0x00`+**C** | | End of header/Decompression Start |
 
-### Decompressed Block (V1)
+### Uncompressed Block (V1)
 
 The beginning of the file contains the **table**, where elements are organized based on the number of nodes in each track. For example, if Track 1 has 10 elements and Track 2 has 3 elements, the first 10 elements will belong to Track 1, and the next 3 elements will belong to Track 2.
 
@@ -155,7 +155,7 @@ This structure results in the same data being repeated multiple times for each f
 6. **Repeat for All Frames:**
    - The entire process is repeated for all frames in the **differentFrames** array, decoding the data for each frame until the entire animation sequence has been processed.
 
-### Decompressed block (V2)
+### Uncompressed block (V2)
 #### Header
 | Offset | Type | Description |
 |--------|------|-------------|
