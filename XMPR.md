@@ -66,6 +66,8 @@ Repeat for each point count in the [header](https://github.com/Tiniifan/StudioEl
 
 in pseudo-code:
 ```python
+node_table = []
+...
 for i in range(point_count):
     for j in range(10):
         switch (j):
@@ -107,10 +109,10 @@ for i in range(point_count):
                 )
             case 8:
                 bone_indices: uIntArray(
-                    uInt,
-                    uInt,
-                    uInt,
-                    uInt
+                    node_table[uInt],
+                    node_table[uInt],
+                    node_table[uInt],
+                    node_table[uInt]
                 )
             case 9:
                 vertex_color: color(
