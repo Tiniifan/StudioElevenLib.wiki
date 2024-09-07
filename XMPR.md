@@ -1,5 +1,5 @@
 ## Introduction
-This page describe the XMPR format, this format stores meshes data for 3D models.
+This page describe the XMPR format, this format stores mesh data for 3D models.
 
 
 ### Header
