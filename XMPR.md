@@ -12,12 +12,19 @@
 | `0x3C` | uInt | Size of the name |
 
 ### XPRM
+All offsets are relative to the start of this section.
 | Offset | Type | Description |
 |--------|------|-------------|
 | `0x00` | Long | Section identifier (**XPRM**) |
-| `` |  |  |
-| `` |  |  |
-| `` |  |  |
+| `0x04` | uInt | Offset to the vertex buffer section [(**XPVB**)](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#xpvb) |
+| `0x08` | uInt | Size of the **XPVB** section |
+| `0x1C` | uInt | Offset to the vertex index section [(**XPVI**)](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#xpvi) |
+| `0x20` | uInt | Size of the **XPVI** section |
 
+### XPVB
+
+
+
+### XPVI
 
 
