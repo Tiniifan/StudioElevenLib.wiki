@@ -64,7 +64,7 @@ The **N** count in the [attribute buffer section](https://github.com/Tiniifan/St
 | 6 | Unknown |  |
 | 7 | Bone weight | Vector4(float, float, float, float) |
 | 8 | Bone indices | uInt[4] |
-| 9 | Vertex color | Color(a, r, g, b) |
+| 9 | Vertex color | Color(a: float, r: float, g: float, b:float) |
 
 Repeat for each point count in the [header](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#header)
 
