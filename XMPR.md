@@ -29,7 +29,7 @@ All offsets are relative to the start of this section.
 | `0x00` | Long | Section identifier (**XPVB**) |
 | `0x04` | uShort | Offset to the [attribute buffer section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#attribute-buffer) |
 | `0x06` | uShort | Size of the attribute buffer section |
-| `0x08` | uShort | Offset to the vertex section |
+| `0x08` | uShort | Offset to the [vertex section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#vertices) |
 | `0x0A` | uShort | Stride |
 | `0x0C` | uInt | The count of each points in the vertex section |
 
@@ -44,6 +44,82 @@ Repeat 10 (**N**) times.
 | `0x02` | Byte | ASize[**N**] |
 | `0x03` | Byte | AType[**N**] |
 | `0x28` |  | End of this section |
+
+Each entries point to a vector in the [vertex section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#vertices)
+
+#### Vertices
+The **N** count in the [attribute buffer section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#attribute-buffer) corresponds to a vertex type to read:
+| Count **N** | Vertex | Data type |
+|-------------|--------|--------|
+| 0 | Vertex buffer | Vector3(float, float, float) |
+| 1 | Tangent | Float32[4] |
+| 2 | Vertex normal | Vector3(float, float, float) |
+| 3 | Unknown |  |
+| 4 | UVs | Vector2(float, 1.0 - float) |
+| 5 | UVs | Vector2(float, 1.0 - float) |
+| 6 | Unknown |  |
+| 7 | Bone weight | Vector4(float, float, float, float) |
+| 8 | Bone indices | uInt[4] |
+| 9 | Vertex color | Color(a, r, g, b) |
+
+Repeat for each point count in the [header](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#header)
+
+in pseudo-code:
+```python
+for i in range(point_count):
+    for j in range(10):
+        switch (j):
+            case 0:
+                vertex_buffer: vector3(
+                    x: float,
+                    y: float,
+                    z: float
+                )
+            case 1:
+                tangent: float32Array[
+                    float,
+                    float,
+                    float,
+                    float
+                ]
+            case 2:
+                vertex_normal: vector3(
+                    x: float,
+                    y: float,
+                    z: float
+                )
+            case 4:
+                uv: vector2(
+                    u: float,
+                    v: float,
+                )
+            case 5:
+                uv2: vector2(
+                    u: float,
+                    v: float,
+                )
+            case 7:
+                bone_weight: vector4(
+                    x: float,
+                    y: float,
+                    z: float,
+                    w: float
+                )
+            case 8:
+                bone_indices: uIntArray(
+                    uInt,
+                    uInt,
+                    uInt,
+                    uInt
+                )
+            case 9:
+                vertex_color: color(
+                    a: float,
+                    r: float,
+                    g: float,
+                    b: float
+                )
+```
 
 ### XPVI
 
