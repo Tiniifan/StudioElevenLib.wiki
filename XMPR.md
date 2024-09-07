@@ -18,12 +18,28 @@ All offsets are relative to the start of this section.
 | `0x00` | Long | Section identifier (**XPRM**) |
 | `0x04` | uInt | Offset to the vertex buffer section [(**XPVB**)](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#xpvb) |
 | `0x08` | uInt | Size of the **XPVB** section |
-| `0x1C` | uInt | Offset to the vertex index section [(**XPVI**)](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#xpvi) |
-| `0x20` | uInt | Size of the **XPVI** section |
+| `0x0C` | uInt | Offset to the vertex index section [(**XPVI**)](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#xpvi) |
+| `0x10` | uInt | Size of the **XPVI** section |
 
 ### XPVB
+#### Header
+All offsets are relative to the start of this section.
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | Long | Section identifier (**XPVB**) |
+| `0x04` | uShort | Offset (**P**) to the attribute buffer section |
+| `0x06` | uShort | Size of the attribute buffer section |
+| `0x08` | uShort | Offset (**V**) to the vertex section |
+| `0x0A` | uShort | Stride |
+| `0x0C` | uInt | The count of each points in the vertex section |
 
-
+#### Attribute buffer
+Uncompress this section before reading.
+| Offset | Type | Description |
+|--------|------|-------------|
+| `` |  |  |
+| `` |  |  |
+| `` |  |  |
 
 ### XPVI
 
