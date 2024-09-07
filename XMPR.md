@@ -27,18 +27,22 @@ All offsets are relative to the start of this section.
 | Offset | Type | Description |
 |--------|------|-------------|
 | `0x00` | Long | Section identifier (**XPVB**) |
-| `0x04` | uShort | Offset (**P**) to the attribute buffer section |
+| `0x04` | uShort | Offset to the [attribute buffer section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#attribute-buffer) |
 | `0x06` | uShort | Size of the attribute buffer section |
-| `0x08` | uShort | Offset (**V**) to the vertex section |
+| `0x08` | uShort | Offset to the vertex section |
 | `0x0A` | uShort | Stride |
 | `0x0C` | uInt | The count of each points in the vertex section |
 
 #### Attribute buffer
 Uncompress this section before reading.
+Repeat 10 (**N**) times.
+
 | Offset | Type | Description |
 |--------|------|-------------|
-| `` |  |  |
-| `` |  |  |
+| `0x00` | Byte | ACount[**N**] |
+| `0x00` | Byte | AOffset[**N**] |
+| `0x00` | Byte | ASize[**N**] |
+| `0x00` | Byte | AType[**N**] |
 | `` |  |  |
 
 ### XPVI
