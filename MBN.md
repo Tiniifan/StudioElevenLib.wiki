@@ -21,4 +21,6 @@ rm = [
     f[6], f[7], f[8]
 ]
 ```
-The last 3 floats determines the scale xyz of the bone.
+The next 3 floats determines the scale xyz of the bone.
+
+####
