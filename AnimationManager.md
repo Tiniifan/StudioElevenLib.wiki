@@ -85,7 +85,7 @@ Once you have this structure, you move to the **Node Offset** to read the node b
 |---------|--------|---------------|----------------------------------------------------------------|
 | `0x00`  | `uint`  | Node CRC32    | CRC32 checksum for the node                                    |
 | `0x04`  | `byte` | Type          | Defines the type of the node (see the table below)             |
-| `0x05`  | `byte` | Data Type     | 1 = HalfFloat, 2 = Float, 3 = Short                            |
+| `0x05`  | `byte` | Data Type     | 1 = Float16, 2 = Float32, 3 = Short                            |
 | `0x06`  | `byte` | IsMainTrack   | 0 = False, 1 = True                                            |
 | `0x07`  | `byte` | Unknown       | Unknown value                                                  |
 | `0x08`  | `int`  | Frame Start   | Starting frame of the animation sequence                       |
@@ -193,7 +193,7 @@ if trackXcount != 0: # X correspond to one of the 4 (or 2 if XMTM) tracks.
 | Offset | Type | Description |
 |--------|------|-------------|
 | `0x00` | Byte | [Node type](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#node-types) |
-| `0x01` | Byte | Data Type, 1 = HalfFloat, 2 = Float, 3 = Short |
+| `0x01` | Byte | Data Type, 1 = Float16, 2 = Float32, 3 = Short |
 | `0x03` | Byte | Data Count |
 | `0x04` | uShort | Start Frame |
 | `0x06` | uShort | End Frame |
