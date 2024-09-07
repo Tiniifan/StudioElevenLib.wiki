@@ -35,15 +35,15 @@ All offsets are relative to the start of this section.
 
 #### Attribute buffer
 Uncompress this section before reading.
-Repeat 10 (**N**) times.
 
+Repeat 10 (**N**) times.
 | Offset | Type | Description |
 |--------|------|-------------|
 | `0x00` | Byte | ACount[**N**] |
-| `0x00` | Byte | AOffset[**N**] |
-| `0x00` | Byte | ASize[**N**] |
-| `0x00` | Byte | AType[**N**] |
-| `` |  |  |
+| `0x01` | Byte | AOffset[**N**] |
+| `0x02` | Byte | ASize[**N**] |
+| `0x03` | Byte | AType[**N**] |
+| `0x28` |  | End of this section |
 
 ### XPVI
 
