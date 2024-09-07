@@ -215,6 +215,8 @@ The size of each entries is 0x10.
 | `0x00` | uShort | Animation index |
 | `0x02` | uShort | Keyframe count |
 
+If the Animation index go back to 0, read the animation with the next Track...
+
 ##### Keyframes
 For each keyframe count in [Flags](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#flags):
 | Offset | Type | Description |
