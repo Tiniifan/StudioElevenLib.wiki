@@ -159,9 +159,9 @@ This structure results in the same data being repeated multiple times for each f
 #### Header
 | Offset | Type | Description |
 |--------|------|-------------|
-| `0x00` | uInt | Offset to Object Index |
-| `0x04` | uInt | Offset to Track Info |
-| `0x08` | uInt | Offset to the Offset Table |
+| `0x00` | uInt | Offset to [Object Index](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#object-index) |
+| `0x04` | uInt | Offset to [Track Info](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#track-info) |
+| `0x08` | uInt | Offset to the [Offset Table](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#offset-table) |
 
 #### Object index
 This section determines which objects are animated in this file.
@@ -203,13 +203,38 @@ Each one of the entries in this section points to an animation data for one Obje
 The size of each entries is 0x10.
 | Offset | Type | Description |
 |--------|------|-------------|
-| `0x00` | uInt | Offset to Flags |
-| `0x04` | uInt | Offset to Keyframes |
-| `0x08` | uInt | Offset to Transformations |
+| `0x00` | uInt | Offset to [Flags](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#flags) |
+| `0x04` | uInt | Offset to [Keyframes](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#keyframes) |
+| `0x08` | uInt | Offset to [Transformations](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#transformations) |
 | `0x1C` | uInt | 0 (allignement) |
 
 #### Animation data
 ##### Flags
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | uShort | Animation index |
+| `0x02` | uShort | Keyframe count |
+
+##### Keyframes
+For each keyframe count in [Flags](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#flags):
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | uShort | Keyframe |
+
+##### Transformations
+- For each [keyframes](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#keyframes)
+- - For each Data Count in [track](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#track-1234):
+
+| Offset | Type | Description |
+|--------|------|-------------|
+| `0x00` | [Data Type](https://github.com/Tiniifan/StudioElevenLib/wiki/AnimationManager#track-1234) | Transformation Value |
+
+in pseudo-code:
+```python
+for i in range(keyframe_count):
+    for i in range(data_count):
+        transformation: DataType # read HalfFloat/Float/Short
+```
 
 ## Usage
 
