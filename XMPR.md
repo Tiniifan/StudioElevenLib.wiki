@@ -47,12 +47,10 @@ Repeat 10 (**N**) times.
 | `0x03` | Byte | AType[**N**] |
 | `0x28` |  | End of this section |
 
-Each entries point to a vector in the [vertex section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#vertices)
-
 #### Vertices
 Uncompress this section before reading.
 
-The **N** count in the [attribute buffer section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#attribute-buffer) corresponds to a vertex type to read:
+Repeat 10 (N) times:
 | Count **N** | Vertex | Data type |
 |-------------|--------|--------|
 | 0 | Vertex buffer | Vector3(float, float, float) |
