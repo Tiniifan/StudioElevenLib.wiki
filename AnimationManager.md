@@ -4,7 +4,7 @@
 
 - **XMTN**: Bone Animation
 - **XIMA**: UV Animation
-- **XMTM**: Image Animation
+- **XMTM**: Material Animation
 
 ## Version Compatibility
 
