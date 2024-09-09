@@ -111,7 +111,7 @@ Once you have this structure, you move to the **Node Offset** to read the node b
 | `0x05`| UV Scale             |
 | `0x06`| UV Rotate            |
 | `0x07`| Texture Transparency |
-| `0x08`| Texture Brightness   |
+| `0x08`| Texture Color Ajustements |
 | `0x09`| Unknown              |
 
 ### Reading Animation Data
