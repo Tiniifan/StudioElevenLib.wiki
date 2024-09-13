@@ -61,6 +61,7 @@ The hexadecimal data of these files is divided into two main parts:
 | `0x50` | uInt | Frame count |
 | `0x00`+**N** | uInt | The crc32 of the animation name |
 | `0x00`+**N**+4 | string | The animation name |
+| `0x00`+**C**-4 | uInt | Frame count |
 | `0x00`+**C** | | End of header/Decompression Start |
 
 ### Uncompressed Block (V1)
