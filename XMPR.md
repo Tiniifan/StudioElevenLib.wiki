@@ -30,7 +30,7 @@ All offsets are relative to the start of this section.
 |--------|------|-------------|
 | `0x00` | Long | Section identifier (**XPVB**) |
 | `0x04` | uShort | Offset to the [attribute buffer section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#attribute-buffer) |
-| `0x06` | uShort | Size of the attribute buffer section |
+| `0x06` | uShort | Offset to an unknown section |
 | `0x08` | uShort | Offset to the [vertex section](https://github.com/Tiniifan/StudioElevenLib/wiki/XMPR#vertices) |
 | `0x0A` | uShort | Stride |
 | `0x0C` | uInt | The count of each points in the vertex section |
