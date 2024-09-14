@@ -172,7 +172,7 @@ The Type of each objects is determined by the file identifier (Magic).
 |-------|------|
 | XMTN | Bone |
 | XIMA | Mesh UV |
-| XMTM | Texture |
+| XMTM | Material |
 
 Each values is a uInt that correspond to a crc32 name of an animated object. Each name are stored in a RES.bin file.
 ```python
