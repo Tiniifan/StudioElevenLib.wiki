@@ -1,9 +1,9 @@
-# XCL Format
+# XCL Format (.sil)
 
 ## Introduction
 
 This format contains the data required to render **mesh outlines** in the game.  
-The system works by duplicating the mesh faces with different normals and vertex colors. 
+The system works by duplicating the mesh faces with different normals and vertex colors.  
 In the documentation, I will talk about layers. Layers are just a word used to refer to all faces that are similar.
 
 ## Outline principle
@@ -21,7 +21,6 @@ In the documentation, I will talk about layers. Layers are just a word used to r
 The **thickness** parameter controls how many times the face of the first layer is duplicated to increase the outline thickness.
 
 The **visibility** parameter defines outline visibility, but the parameter name is misspelled. Here is a little more detail about what it does:
-
 - Closer to **0** → outline is **more visible**
 - Closer to **1** → outline is **less visible**
 
@@ -60,7 +59,9 @@ The outline parameters block contains various settings, with **thickness** at of
 
 ## CMB1 and CMB2 Data
 
-Two blocks (`CMB1` and `CMB2`) follow the outline section. Each block has the same structure:
+Two blocks (`CMB1` and `CMB2`) follow the outline section.  
+We don't know what CMBs are used for, but they are mandatory in .sil files for outlines to work.  
+Each block has the same structure:
 
 ### CMB
 
@@ -69,6 +70,6 @@ Two blocks (`CMB1` and `CMB2`) follow the outline section. Each block has the sa
 | `0x00:0x07` | QWord | Header `0x0000303043424D43` |
 | `0x08:0x09` | uShort | Data offset `0x000C` |
 | `0x0A:0x0B` | uShort | Unknown data |
-| `0x0C` to CMB1/CMB2 length | ... | CMB1/CMB2 data block (format unknown) |
+| `0x0C` to CMB1/CMB2 length | ... | CMB1/CMB2 data block |
 
 **Note**: The CMB data block is compressed with L5 compression.
